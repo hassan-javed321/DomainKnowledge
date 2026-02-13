@@ -1,0 +1,36 @@
+services:
+  scraper:
+    image: has321/geoscience-scraper:latest
+    container_name: geoscience_scraper
+    volumes:
+      - ./shared_data:/shared_data
+    restart: "no"
+
+  trainer:
+    image: has321/geoscience-trainer:latest
+    container_name: geoscience_trainer
+    volumes:
+      - ./shared_data:/shared_data
+    depends_on:
+      - scraper
+    restart: "no"
+
+  inference:
+    image: has321/geoscience-inference:latest
+    container_name: geoscience_inference
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./shared_data:/shared_data
+    depends_on:
+      - trainer
+    restart: unless-stopped
+
+  frontend:
+    image: has321/geoscience-frontend:latest
+    container_name: geoscience_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - inference
+    restart: unless-stopped

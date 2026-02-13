@@ -1,0 +1,49 @@
+<div class="chat-container">
+
+  <!-- Header -->
+  <div class="chat-header">
+    🌍 Geoscience LLM Assistant
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-body">
+    <div *ngFor="let msg of messages">
+
+      <!-- User message -->
+      <div *ngIf="msg.role === 'user'" class="message user">
+        <div class="bubble user-bubble">
+          {{ msg.text }}
+        </div>
+      </div>
+
+      <!-- Assistant message -->
+      <div *ngIf="msg.role === 'assistant'" class="message assistant">
+        <div class="bubble assistant-bubble">
+          {{ msg.text }}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="message assistant">
+      <div class="bubble assistant-bubble typing">
+        Thinking...
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input">
+    <input
+      type="text"
+      placeholder="Ask a geoscience question..."
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+    />
+    <button (click)="sendMessage()" [disabled]="loading || !userInput.trim()">
+      Send
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,64 @@
+# =========================
+# Node / Angular
+# =========================
+node_modules/
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/.cache/
+
+# =========================
+# Python
+# =========================
+.venv/
+venv/
+scraper/.venv/
+trainer/.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+
+# =========================
+# ML / Models / Data
+# =========================
+shared_data/models/
+shared_data/processed/
+shared_data/raw_data/
+*.ckpt
+*.pt
+*.bin
+*.safetensors
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+*.key
+*.pem
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Archives / Backups
+# =========================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# =========================
+# Lock Files (Optional)
+# =========================
+uv.lock
